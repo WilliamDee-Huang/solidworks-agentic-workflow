@@ -13,8 +13,6 @@ python subskills\solidworks-agentic-workflow\scripts\scaffold_cad_project.py `
   --project-id my-part-001 `
   --target .\my-part-agent
 
-$env:SOLIDWORKS_AGENTIC_WORKFLOW_ROOT = (Get-Location).Path
-
 python subskills\solidworks-agentic-workflow\scripts\run_workflow.py `
   .\my-part-agent\cad_job.yaml `
   --run-root .\my-part-agent\runs `
@@ -27,13 +25,15 @@ After the contract is edited and SolidWorks is available, remove
 the project's own feature sequence, while keeping the contract, run directory,
 and evidence behavior.
 
-`SOLIDWORKS_AGENTIC_WORKFLOW_ROOT` points the generated adapter back to the
-cloned skill. It avoids baking a machine-specific absolute path into the
-project.
+The runner injects `SOLIDWORKS_AGENTIC_WORKFLOW_ROOT` automatically, so the
+generated project does not bake a machine-specific absolute path into its
+adapter. It also injects `CAD_SOURCE_MAP_PATH`; modify and assembly adapters
+must open the `snapshot` paths from that map rather than `source.originals`.
 
 ## Project-specific work
 
-- Put source CAD files in `source.originals` and use `copy-on-write` for edits.
+- Put source CAD files in `source.originals`, use `copy-on-write`, and open them
+  through `_source_snapshot()` inside the adapter.
 - Put engineering inputs in `parameters`, including `status: unknown` when a
   value is not confirmed yet.
 - Put non-negotiable dimensions in `geometry.hard_locks`.

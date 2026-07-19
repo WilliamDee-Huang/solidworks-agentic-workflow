@@ -69,6 +69,11 @@ modules in `scripts/`.
 The adapter is the only place that should contain project-specific feature
 names, sketches, dimensions, or mate selections.
 
+For modify and assembly jobs, the runner writes `source_map.json` and exposes
+it as `CAD_SOURCE_MAP_PATH`. Adapters must open the mapped `snapshot` path, not
+the original path stored in the contract. This turns copy-on-write from a
+documentation promise into an explicit runtime interface.
+
 ### 3. Runtime guard
 
 The runner enforces one heavy desktop application at a time, copies declared

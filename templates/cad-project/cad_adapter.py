@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -37,6 +38,16 @@ def _parameter(job: dict, parameter_id: str) -> float:
                 raise ValueError(f"parameter is unknown: {parameter_id}")
             return float(item["value"])
     raise KeyError(f"parameter not declared: {parameter_id}")
+
+
+def _source_snapshot(index: int = 0) -> Path:
+    """Return a copy-on-write source path, never the user's original CAD path."""
+    source_map_path = Path(os.environ["CAD_SOURCE_MAP_PATH"])
+    source_map = json.loads(source_map_path.read_text(encoding="utf-8"))
+    try:
+        return Path(source_map[index]["snapshot"])
+    except IndexError as exc:
+        raise IndexError(f"source snapshot index is unavailable: {index}") from exc
 
 
 def build_demo_cylinder(job: dict, run_dir: Path) -> None:
