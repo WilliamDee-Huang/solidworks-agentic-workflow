@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WilliamDee-Huang/solidworks-agentic-workflow/schemas/cad_job.schema.json",
+  "title": "SolidWorks Agentic CAD Job",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "job",
+    "source",
+    "runtime",
+    "parameters",
+    "geometry",
+    "acceptance",
+    "outputs"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "job": {
+      "type": "object",
+      "required": ["id", "title", "mode"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,79}$"},
+        "title": {"type": "string", "minLength": 1},
+        "mode": {"enum": ["create", "modify", "assembly", "batch", "handoff"]}
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["policy", "originals", "never_overwrite_originals"],
+      "properties": {
+        "policy": {"enum": ["copy-on-write", "new-only"]},
+        "originals": {"type": "array", "items": {"type": "string"}},
+        "never_overwrite_originals": {"const": true}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["interactive_session_required", "max_parallel_heavy_apps"],
+      "properties": {
+        "interactive_session_required": {"const": true},
+        "max_parallel_heavy_apps": {"const": 1},
+        "reuse_existing_instance": {"type": "boolean"},
+        "close_solidworks_before_downstream_cae": {"type": "boolean"}
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "value", "status"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "value": {},
+          "status": {"enum": ["confirmed", "assumed", "derived", "unknown"]},
+          "unit": {"type": ["string", "null"]},
+          "source": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "required": ["model_units", "hard_locks", "expected"],
+      "properties": {
+        "model_units": {"type": "string"},
+        "hard_locks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "value", "unit", "tolerance"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "value": {"not": {"type": "null"}},
+              "unit": {"type": "string"},
+              "tolerance": {"type": "number", "minimum": 0}
+            }
+          }
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "solid_body_count": {"type": ["integer", "null"], "minimum": 0},
+            "component_count": {"type": ["integer", "null"], "minimum": 0}
+          }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "required": ["model", "previews"],
+      "properties": {
+        "model": {
+          "type": "object",
+          "required": ["rebuild_errors_max"],
+          "properties": {"rebuild_errors_max": {"const": 0}}
+        },
+        "previews": {
+          "type": "object",
+          "required": ["required_views"],
+          "properties": {
+            "required_views": {
+              "type": "array",
+              "contains": {"const": "isometric"}
+            }
+          }
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "required": ["required"],
+      "properties": {
+        "required": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "path"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "path": {"type": "string", "minLength": 1},
+              "kind": {"type": ["string", "null"]},
+              "required": {"type": "boolean", "default": true}
+            }
+          }
+        }
+      }
+    }
+  }
+}

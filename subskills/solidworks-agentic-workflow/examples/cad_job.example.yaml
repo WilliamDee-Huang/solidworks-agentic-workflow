@@ -1,0 +1,104 @@
+schema_version: 1
+
+job:
+  id: demo-cylinder-001
+  title: Parametric cylinder workflow demo
+  mode: create
+  owner: null
+
+source:
+  policy: new-only
+  originals: []
+  never_overwrite_originals: true
+
+runtime:
+  interactive_session_required: true
+  max_parallel_heavy_apps: 1
+  reuse_existing_instance: true
+  close_solidworks_before_downstream_cae: true
+
+parameters:
+  - id: radius
+    value: 25.0
+    unit: mm
+    status: confirmed
+    source: example
+  - id: length
+    value: 50.0
+    unit: mm
+    status: confirmed
+    source: example
+  - id: material
+    value: null
+    unit: null
+    status: unknown
+    source: pending engineering decision
+
+geometry:
+  model_units: mm
+  hard_locks:
+    - id: radius
+      value: 25.0
+      unit: mm
+      tolerance: 0.01
+    - id: length
+      value: 50.0
+      unit: mm
+      tolerance: 0.01
+  expected:
+    solid_body_count: 1
+    component_count: null
+
+assembly:
+  required: false
+  expected_mates: []
+  intended_degrees_of_freedom: []
+
+acceptance:
+  model:
+    rebuild_errors_max: 0
+    reject_unexpected_multibody: true
+  assembly:
+    all_components_resolved: true
+    interference_check_required: false
+  previews:
+    required_views: [isometric, front, top, right]
+    reject_blank: true
+    manual_visual_review_required: true
+
+outputs:
+  required:
+    - id: native_part
+      kind: sldprt
+      path: native/demo_cylinder.SLDPRT
+      required: true
+    - id: step
+      kind: step
+      path: exchange/demo_cylinder.step
+      required: true
+    - id: review_report
+      kind: json
+      path: previews/demo_cylinder_review_report.json
+      required: true
+    - id: isometric_preview
+      kind: bmp
+      path: previews/demo_cylinder_isometric.bmp
+      required: true
+    - id: front_preview
+      kind: bmp
+      path: previews/demo_cylinder_front.bmp
+      required: true
+    - id: top_preview
+      kind: bmp
+      path: previews/demo_cylinder_top.bmp
+      required: true
+    - id: right_preview
+      kind: bmp
+      path: previews/demo_cylinder_right.bmp
+      required: true
+
+recovery:
+  transient_retry_limit: 1
+  retry_same_invalid_geometry: false
+  capture_exact_error: true
+  quarantine_failed_outputs: true

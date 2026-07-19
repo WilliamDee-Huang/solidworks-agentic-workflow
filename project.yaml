@@ -1,21 +1,25 @@
 # MICU AI 资源库项目元数据
 # 用于 zuoliangyu/micu-ai-lib 聚合展示。
 
-name: SolidWorks Automation Skill
-authors: [wzyn20051216, zuoliangyu]
+name: SolidWorks Agentic Workflow
+authors: [WilliamDee-Huang, wzyn20051216, zuoliangyu]
 category: Tool
-tags: [SolidWorks, CAD, MCP, Python, COM, Automation, VibeCAD, Subskills]
+tags: [SolidWorks, CAD, MCP, Python, COM, Automation, Agentic Workflow, VibeCAD, Subskills]
 status: in-progress
-updated: 2026-07-05
-summary: 面向 Codex、Claude 与 OpenClaw 的 SolidWorks 自动化技能总仓，支持零件建模、装配、工程图、导出、自审查、本地 MCP 工具调用，以及 VibeCAD、CNC 圆角倒角、螺纹孔、AutoCAD DWG/DXF 等专项子技能。
+updated: 2026-07-19
+summary: 面向 Codex、Claude 与 OpenClaw 的 SolidWorks 自动化技能总仓，新增 YAML 设计合同、单实例守卫、可恢复运行目录、装配验收和结构化证据闭环。
 
 cover: assets/douyin-balance.jpg
 readme: README.md
 
 links:
-  github: https://github.com/wzyn20051216/solidworks-automation-skill
+  github: https://github.com/WilliamDee-Huang/solidworks-agentic-workflow
 
 subskills:
+  - name: solidworks-agentic-workflow
+    status: experimental
+    path: subskills/solidworks-agentic-workflow
+    summary: YAML 合同、单实例守卫、隔离运行、错误恢复、装配验收和证据留痕。
   - name: solidworks-vibecad
     status: experimental
     path: subskills/solidworks-vibecad

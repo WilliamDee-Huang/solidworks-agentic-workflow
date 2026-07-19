@@ -1,10 +1,10 @@
 {
-  "name": "solidworks-automation-skill",
-  "version": "1.2.0",
-  "description": "SolidWorks automation skill installer for Claude CLI and other AI tools",
+  "name": "solidworks-agentic-workflow",
+  "version": "2.0.0",
+  "description": "Recoverable and auditable SolidWorks automation workflow for AI agents",
   "main": "install.js",
   "bin": {
-    "solidworks-automation-skill": "./install.js",
+    "solidworks-agentic-workflow": "./install.js",
     "solidworks-mcp-register": "./mcp-server/register_all_ai_mcp.js"
   },
   "scripts": {
@@ -23,13 +23,15 @@
     "lobster",
     "claude",
     "skill",
+    "agentic-workflow",
+    "design-contract",
     "ai"
   ],
-  "author": "wzyn20051216",
+  "author": "WilliamDee-Huang; based on work by wzyn20051216 and contributors",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wzyn20051216/solidworks-automation-skill.git"
+    "url": "https://github.com/WilliamDee-Huang/solidworks-agentic-workflow.git"
   },
-  "homepage": "https://github.com/wzyn20051216/solidworks-automation-skill#readme"
+  "homepage": "https://github.com/WilliamDee-Huang/solidworks-agentic-workflow#readme"
 }

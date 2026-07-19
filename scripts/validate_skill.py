@@ -49,6 +49,16 @@ REQUIRED_FILES = [
     "references/review.md",
     "references/api-lookup.md",
     "references/troubleshooting.md",
+    "subskills/solidworks-agentic-workflow/SKILL.md",
+    "subskills/solidworks-agentic-workflow/README.md",
+    "subskills/solidworks-agentic-workflow/manifest.yaml",
+    "subskills/solidworks-agentic-workflow/examples/cad_job.example.yaml",
+    "subskills/solidworks-agentic-workflow/scripts/job_contract.py",
+    "subskills/solidworks-agentic-workflow/scripts/process_guard.py",
+    "subskills/solidworks-agentic-workflow/scripts/run_workflow.py",
+    "subskills/solidworks-agentic-workflow/scripts/collect_evidence.py",
+    "subskills/solidworks-agentic-workflow/scripts/sw_interactive_probe.ps1",
+    "subskills/solidworks-agentic-workflow/schemas/cad_job.schema.json",
 ]
 
 
@@ -72,11 +82,11 @@ def check_skill_frontmatter():
 
 def check_python_syntax():
     """检查 scripts 和 examples 下 Python 文件语法。"""
-    targets = (
-        list((ROOT / "scripts").glob("*.py"))
-        + list((ROOT / "examples").glob("*.py"))
-        + list((ROOT / "tests").glob("*.py"))
-    )
+    targets = [
+        path
+        for path in ROOT.rglob("*.py")
+        if ".git" not in path.parts and "__pycache__" not in path.parts
+    ]
     for path in targets:
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
 

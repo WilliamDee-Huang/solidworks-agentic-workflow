@@ -1,0 +1,22 @@
+name: solidworks-agentic-workflow
+title: SolidWorks Agentic Workflow
+status: experimental
+summary: 用 YAML 合同、单实例守卫、隔离运行目录、错误恢复和结构化证据管理长流程 SolidWorks 智能体建模。
+entrypoint: SKILL.md
+scripts:
+  - scripts/job_contract.py
+  - scripts/process_guard.py
+  - scripts/run_workflow.py
+  - scripts/collect_evidence.py
+  - scripts/sw_interactive_probe.ps1
+schemas:
+  - schemas/cad_job.schema.json
+references:
+  - references/assembly-acceptance.md
+  - references/error-recovery.md
+  - references/remote-windows.md
+examples:
+  - examples/cad_job.example.yaml
+  - examples/create_demo_cylinder.py
+depends_on:
+  - solidworks-automation

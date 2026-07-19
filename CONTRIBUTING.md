@@ -26,8 +26,8 @@
 
 1. **Fork 仓库**
    ```bash
-   git clone https://github.com/yourusername/solidworks-automation-skill.git
-   cd solidworks-automation-skill
+   git clone https://github.com/yourusername/solidworks-agentic-workflow.git
+   cd solidworks-agentic-workflow
    ```
 
 2. **创建分支**
@@ -104,7 +104,7 @@ def extrude_boss(model, sketch_name, depth, direction=True, merge=True):
 ## 项目结构
 
 ```
-solidworks-automation-skill/
+solidworks-agentic-workflow/
 ├── scripts/              # 核心 Python 模块
 │   ├── sw_connect.py    # 连接和文档管理
 │   ├── sw_part.py       # 零件建模 API

@@ -6,10 +6,18 @@ const { execSync } = require('child_process');
 const os = require('os');
 
 const SKILL_NAME = 'solidworks-automation';
-const REPO_URL = 'https://github.com/wzyn20051216/solidworks-automation-skill.git';
+const REPO_URL = 'https://github.com/WilliamDee-Huang/solidworks-agentic-workflow.git';
 
 function shellQuote(value) {
   return `"${String(value).replace(/"/g, '\\"')}"`;
+}
+
+function normalizeRepoUrl(value) {
+  return String(value)
+    .trim()
+    .replace(/^git@github\.com:/i, 'https://github.com/')
+    .replace(/\.git$/i, '')
+    .toLowerCase();
 }
 
 // 检测所有存在的 skills 目录
@@ -49,12 +57,25 @@ function installToDir(skillsDir) {
   if (fs.existsSync(targetDir)) {
     console.log('⚠️  Skill 已存在，正在更新...');
     try {
-      execSync('git pull', { cwd: targetDir, stdio: 'inherit' });
+      const existingOrigin = execSync('git remote get-url origin', {
+        cwd: targetDir,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      }).trim();
+      if (normalizeRepoUrl(existingOrigin) !== normalizeRepoUrl(REPO_URL)) {
+        console.error('❌ 已有目录来自另一个仓库，安装器不会覆盖它。');
+        console.error(`   已有远程: ${existingOrigin}`);
+        console.error(`   目标远程: ${REPO_URL}`);
+        console.error('   请先备份并手动移动已有目录，再重新运行安装。');
+        return false;
+      }
+      execSync('git pull --ff-only', { cwd: targetDir, stdio: 'inherit' });
       console.log('✅ 更新成功！');
       return true;
     } catch (error) {
-      console.log('⚠️  更新失败，尝试重新安装...');
-      fs.rmSync(targetDir, { recursive: true, force: true });
+      console.error('❌ 更新失败。为保护已有定制内容，不会自动删除或覆盖该目录。');
+      console.error(`   请检查目录和远程仓库后手动处理: ${targetDir}`);
+      return false;
     }
   }
 
@@ -130,9 +151,9 @@ function install() {
   if (successCount > 0) {
     console.log('\n📦 安装 Python 基础依赖...');
     try {
-      execSync('pip install "pywin32>=305" "comtypes>=1.2.0"', { stdio: 'inherit' });
+      execSync('pip install "pywin32>=305" "comtypes>=1.2.0" "pyyaml>=6.0"', { stdio: 'inherit' });
     } catch (error) {
-      console.log('⚠️  请手动安装依赖: pip install "pywin32>=305" "comtypes>=1.2.0"');
+      console.log('⚠️  请手动安装依赖: pip install "pywin32>=305" "comtypes>=1.2.0" "pyyaml>=6.0"');
     }
 
     registerMcpForAiClients(installedDirs);
