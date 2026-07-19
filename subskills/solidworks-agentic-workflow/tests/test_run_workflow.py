@@ -28,9 +28,9 @@ class RunWorkflowTests(unittest.TestCase):
             )
 
             snapshot = run_dir / "source_snapshot" / original.name
-            self.assertEqual(
-                copied, [{"original": str(original), "snapshot": str(snapshot)}]
-            )
+            self.assertEqual(len(copied), 1)
+            self.assertTrue(Path(copied[0]["original"]).samefile(original))
+            self.assertTrue(Path(copied[0]["snapshot"]).samefile(snapshot))
             self.assertEqual(snapshot.read_bytes(), original.read_bytes())
             self.assertEqual(
                 json.loads((run_dir / "source_map.json").read_text(encoding="utf-8")),
