@@ -28,8 +28,12 @@ class RunWorkflowTests(unittest.TestCase):
             )
 
             snapshot = run_dir / "source_snapshot" / original.name
+            self.assertEqual(len(copied), 1)
             self.assertEqual(
-                copied, [{"original": str(original), "snapshot": str(snapshot)}]
+                Path(copied[0]["original"]).resolve(), original.resolve()
+            )
+            self.assertEqual(
+                Path(copied[0]["snapshot"]).resolve(), snapshot.resolve()
             )
             self.assertEqual(snapshot.read_bytes(), original.read_bytes())
             self.assertEqual(
