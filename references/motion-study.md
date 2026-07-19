@@ -29,7 +29,7 @@
 
 ```python
 import sys
-sys.path.insert(0, r"C:\Users\you\.codex\skills\solidworks-automation\scripts")
+sys.path.insert(0, r"<SKILL_DIR>\scripts")
 
 from sw_connect import mm
 from sw_motion import (

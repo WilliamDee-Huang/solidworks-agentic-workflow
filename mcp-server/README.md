@@ -90,8 +90,8 @@ powershell -ExecutionPolicy Bypass -File .\mcp-server\register_codex_mcp.ps1 -In
 如果你的客户端支持命令行注册，也可以使用类似命令：
 
 ```powershell
-codex mcp add solidworks -- python C:\Users\23201\.codex\skills\solidworks-automation\mcp-server\server.py
-claude mcp add --scope user solidworks -- python C:\Users\23201\.codex\skills\solidworks-automation\mcp-server\server.py
+codex mcp add solidworks -- python <SKILL_DIR>\mcp-server\server.py
+claude mcp add --scope user solidworks -- python <SKILL_DIR>\mcp-server\server.py
 ```
 
 ## 已暴露工具

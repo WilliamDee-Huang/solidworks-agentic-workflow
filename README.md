@@ -165,6 +165,8 @@ solidworks-agentic-workflow/
 │   ├── solidworks-threaded-holes/       # 螺纹孔、攻丝底孔和孔口倒角
 │   └── autocad-automation/              # AutoCAD DWG/DXF 二维绘图和线稿矢量化
 ├── examples/            # 示例代码
+├── templates/           # 可迁移 CAD Agent 项目模板
+│   └── cad-project/     # 通用合同、适配器和迁移说明
 ├── mcp-server/          # 本地 stdio MCP Server
 ├── SUBSKILLS.md         # 多子技能索引和路由说明
 └── README.md
@@ -183,6 +185,22 @@ solidworks-agentic-workflow/
 | [`autocad-automation`](subskills/autocad-automation/README.md) | stable | AutoCAD DWG/DXF 二维绘图、线稿矢量化、图层/文字/标注处理、导出和图纸自检 |
 
 更多路由说明见 [`SUBSKILLS.md`](SUBSKILLS.md)。
+
+### 🔁 可迁移的 Agent 范式
+
+如果你要把一次性的 SolidWorks 建模脚本升级成可重复运行的 CAD Agent，
+请先阅读 [`docs/portable-cad-agent-pattern.md`](docs/portable-cad-agent-pattern.md)，
+再用项目脚手架生成自己的合同和适配器：
+
+```powershell
+python subskills\solidworks-agentic-workflow\scripts\scaffold_cad_project.py `
+  --project-id my-part-001 `
+  --target .\my-part-agent
+```
+
+模板把项目差异限制在 `cad_job.yaml` 和 `cad_adapter.py`；运行隔离、单实例守卫、
+导出、预览和证据留痕由共享技能负责。这样同一套方法可以迁移到支架、夹具、壳体、
+轴系、机构或参数研究，而不会把某一个实验台的材料、载荷和尺寸假设写死在技能里。
 
 ### 🔌 MCP Server
 
@@ -538,6 +556,16 @@ See [references/](./references/) for focused workflows:
 - [`references/review.md`](./references/review.md) for CAD self-review.
 - [`references/api-lookup.md`](./references/api-lookup.md) for verified use of unwrapped SolidWorks APIs.
 - [`references/troubleshooting.md`](./references/troubleshooting.md) for common COM and modeling failures.
+- [`docs/portable-cad-agent-pattern.md`](./docs/portable-cad-agent-pattern.md) for the reusable agent architecture.
+- [`templates/cad-project/`](./templates/cad-project/) for a generic contract and adapter scaffold.
+
+Create a new project skeleton:
+
+```powershell
+python subskills\solidworks-agentic-workflow\scripts\scaffold_cad_project.py `
+  --project-id my-part-001 `
+  --target .\my-part-agent
+```
 
 ### 🤝 Contributing
 

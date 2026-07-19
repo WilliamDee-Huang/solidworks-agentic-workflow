@@ -45,3 +45,7 @@ desktop.ini
 *.dwg
 output/
 exports/
+
+# Agent run state
+runs/
+.pytest_cache/

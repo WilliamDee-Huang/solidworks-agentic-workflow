@@ -35,6 +35,17 @@ Validate a contract:
 python scripts\job_contract.py examples\cad_job.example.yaml
 ```
 
+Create a new project contract and adapter from the generic scaffold:
+
+```powershell
+python scripts\scaffold_cad_project.py `
+  --project-id my-part-001 `
+  --target .\my-part-agent
+```
+
+See [`docs/portable-cad-agent-pattern.md`](../../docs/portable-cad-agent-pattern.md)
+for the boundary between reusable workflow code and project-specific CAD logic.
+
 Prepare a run without opening SolidWorks:
 
 ```powershell
