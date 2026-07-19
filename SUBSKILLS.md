@@ -8,6 +8,7 @@
 
 | 子技能 | 状态 | 用途 | 入口 |
 |---|---|---|---|
+| `solidworks-agentic-workflow` | experimental | YAML 设计合同、隔离 run、单实例守卫、远程 COM、装配验收、错误恢复和证据留痕 | `subskills/solidworks-agentic-workflow/SKILL.md` |
 | `solidworks-vibecad` | experimental | 自然语言需求 -> 参数化设计计划、制造规则检查、执行摘要、审查门禁 | `subskills/solidworks-vibecad/SKILL.md` |
 | `solidworks-fillet-chamfer-cnc` | stable | CNC 安装座、连接块、支架、多圆角/倒角、孔槽和减重口袋 | `subskills/solidworks-fillet-chamfer-cnc/SKILL.md` |
 | `solidworks-threaded-holes` | stable | M3-M12 螺纹孔、攻丝底孔、孔口倒角、螺纹属性和 STEP 输出 | `subskills/solidworks-threaded-holes/SKILL.md` |
@@ -17,7 +18,8 @@
 
 ```text
 自然语言需求
-  -> solidworks-vibecad
+  -> solidworks-agentic-workflow（建立合同与运行边界）
+  -> solidworks-vibecad（可选，补充参数化设计计划）
   -> 结构化 design_plan.json
   -> 按零件类型路由到专项子技能
   -> 父技能 scripts/sw_*.py 执行 SolidWorks COM
@@ -25,6 +27,22 @@
 ```
 
 ## 什么时候用哪个
+
+### solidworks-agentic-workflow
+
+用户说：
+
+- “让 agent 连续迭代 SolidWorks”
+- “批量生成参数构型并保留证据”
+- “远程电脑上调用 SolidWorks”
+- “不能覆盖原始模型，失败后还要能恢复”
+- “装配完成后要证明配合正确，再交给 Ansys”
+
+使用：
+
+```text
+subskills/solidworks-agentic-workflow/SKILL.md
+```
 
 ### solidworks-vibecad
 

@@ -1,18 +1,12 @@
-# SolidWorks Automation Skill
+# SolidWorks Agentic Workflow
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![SolidWorks](https://img.shields.io/badge/SolidWorks-2020--2025-red.svg)](https://www.solidworks.com/)
 
-通过 Python COM 接口自动化控制 SolidWorks 的完整工具集，可被 Codex / Claude / OpenClaw（龙虾）等代理直接复用。支持零件建模、装配体、工程图、钣金、焊件、仿真等全流程自动化操作。
+通过 Python COM 接口自动化控制 SolidWorks，并用 YAML 设计合同、单实例守卫、隔离运行目录、装配验收、多视图审查和结构化证据，把一次性的 LLM 建模脚本升级为可迁移、可恢复、可审计的工程工作流。
 
-<p align="center">
-  <img src="assets/douyin-balance.jpg" alt="抖音 @balance. 关注二维码" width="320">
-  <br>
-  <strong>关注抖音 @balance.</strong>
-  <br>
-  <sub>嵌入式开发、SolidWorks 自动化和 AI 辅助工程实践持续更新</sub>
-</p>
+本仓库是 [`wzyn20051216/solidworks-automation-skill`](https://github.com/wzyn20051216/solidworks-automation-skill) 的公开 MIT 分支与工程化扩展。上游提供零件、装配、工程图、导出、MCP 等基础能力；本仓库重点增加智能体闭环工作流。详见 [NOTICE.md](NOTICE.md)。
 
 [English](#english) | [中文](#中文)
 
@@ -23,6 +17,7 @@
 ### ✨ 特性
 
 - 🔧 **零件建模** - 草图绘制、拉伸、旋转、倒角、圆角、阵列等
+- 🔁 **智能体闭环工作流** - YAML 合同、源文件只读快照、单实例进程守卫、失败隔离、断点状态与证据清单
 - 🧠 **VibeCAD 参数化规划** - 将自然语言需求转换为设计计划、制造规则检查、SolidWorks API 执行摘要和审查门禁
 - 🧵 **螺纹孔建模** - 攻丝底孔、M3/M4/M5/M6/M8 盲孔/通孔、孔口倒角、装饰螺纹与可见螺旋线兜底
 - 🧾 **AutoCAD / DWG 子技能** - 二维 DWG/DXF 绘图、线稿矢量化、图层/文字/标注处理、导出和图纸自检
@@ -44,7 +39,7 @@
 - **操作系统**: Windows 10/11
 - **SolidWorks**: 2020-2025 任意版本
 - **Python**: 3.8 或更高版本
-- **依赖库**: `pywin32`、`comtypes`
+- **依赖库**: `pywin32`、`comtypes`、`pyyaml`
 
 > 运行前可执行 `python scripts/sw_preflight.py`。如果缺少 `comtypes` / `win32com`，脚本会先询问是否授权 AI 自动配置本地环境；如果未检测到 SolidWorks，会直接停止并提示先手动安装 SolidWorks。
 
@@ -53,10 +48,12 @@
 #### 方式一：npx 一键安装（推荐）
 
 ```bash
-npx github:wzyn20051216/solidworks-automation-skill
+npx github:WilliamDee-Huang/solidworks-agentic-workflow
 ```
 
 自动下载并安装到 Claude/Codex/OpenClaw 等已检测到的 skills 目录，并自动尝试把 SolidWorks MCP 注册到 Codex、Claude Code、Claude Desktop、Cursor、Windsurf 等本地 AI 客户端。
+
+若本机已有同名 `solidworks-automation` 目录且来自其他 Git 仓库，安装器会保留原目录并停止，不会自动删除或覆盖；备份并手动处理目录后再运行安装。
 
 安装后如果客户端已经打开，建议重启对应客户端；部分客户端首次加载本地 MCP 时可能还需要在界面中确认信任。
 
@@ -84,7 +81,7 @@ references/openclaw.md
 #### 方式三：Claude CLI 安装
 
 ```bash
-claude skill add https://github.com/wzyn20051216/solidworks-automation-skill
+claude skill add https://github.com/WilliamDee-Huang/solidworks-agentic-workflow
 ```
 
 #### 方式四：手动克隆
@@ -92,14 +89,14 @@ claude skill add https://github.com/wzyn20051216/solidworks-automation-skill
 ##### 1. 安装依赖
 
 ```bash
-pip install "pywin32>=305" "comtypes>=1.2.0"
+pip install "pywin32>=305" "comtypes>=1.2.0" "pyyaml>=6.0"
 ```
 
 ##### 2. 克隆仓库
 
 ```bash
-git clone https://github.com/wzyn20051216/solidworks-automation-skill.git
-cd solidworks-automation-skill
+git clone https://github.com/WilliamDee-Huang/solidworks-agentic-workflow.git
+cd solidworks-agentic-workflow
 ```
 
 ##### 3. 运行示例
@@ -136,7 +133,7 @@ print("零件创建完成!")
 ### 📚 文档结构
 
 ```
-solidworks-automation-skill/
+solidworks-agentic-workflow/
 ├── scripts/              # Python 脚本模块
 │   ├── sw_session.py    # 友好会话 API
 │   ├── sw_preflight.py  # 运行前自检、依赖补齐、SolidWorks 检测
@@ -162,6 +159,7 @@ solidworks-automation-skill/
 │   ├── advanced.md
 │   └── troubleshooting.md
 ├── subskills/           # 专项子技能矩阵
+│   ├── solidworks-agentic-workflow/      # 可恢复、可审计的智能体 CAD 闭环
 │   ├── solidworks-vibecad/              # 自然语言 -> 参数化设计计划
 │   ├── solidworks-fillet-chamfer-cnc/   # CNC 多圆角/倒角机加工件
 │   ├── solidworks-threaded-holes/       # 螺纹孔、攻丝底孔和孔口倒角
@@ -178,6 +176,7 @@ solidworks-automation-skill/
 
 | 子技能 | 状态 | 用途 |
 |---|---|---|
+| [`solidworks-agentic-workflow`](subskills/solidworks-agentic-workflow/README.md) | experimental | YAML 合同、单实例守卫、隔离运行、装配验收、错误恢复和证据留痕 |
 | [`solidworks-vibecad`](subskills/solidworks-vibecad/README.md) | experimental | 自然语言需求 -> 参数化设计计划、制造规则检查、执行摘要、审查门禁 |
 | [`solidworks-fillet-chamfer-cnc`](subskills/solidworks-fillet-chamfer-cnc/README.md) | stable | CNC 安装座、连接块、支架、多圆角/倒角、孔槽和减重口袋 |
 | [`solidworks-threaded-holes`](subskills/solidworks-threaded-holes/README.md) | stable | M3-M12 螺纹孔、攻丝底孔、孔口倒角、螺纹属性和 STEP 输出 |
@@ -210,7 +209,7 @@ claude mcp list
 - Cursor：写入 `~/.cursor/mcp.json`
 - Windsurf：写入 `~/.codeium/windsurf/mcp_config.json`
 
-> 通过 `npx github:wzyn20051216/solidworks-automation-skill` 安装时会自动运行注册器。若使用某些客户端的纯 skill 导入功能，客户端可能不会执行安装脚本，此时让 AI 运行上面的注册命令即可。
+> 通过 `npx github:WilliamDee-Huang/solidworks-agentic-workflow` 安装时会自动运行注册器。若使用某些客户端的纯 skill 导入功能，客户端可能不会执行安装脚本，此时让 AI 运行上面的注册命令即可。
 
 客户端手动配置示例：
 
@@ -410,7 +409,7 @@ model.Extension.SelectByID2(
 
 ### ⭐ Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=wzyn20051216/solidworks-automation-skill&type=Date)](https://www.star-history.com/#wzyn20051216/solidworks-automation-skill&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=WilliamDee-Huang/solidworks-agentic-workflow&type=Date)](https://www.star-history.com/#WilliamDee-Huang/solidworks-agentic-workflow&Date)
 
 ### ❓ 常见问题
 
@@ -455,6 +454,7 @@ model.Extension.SelectByID2(
 
 - SolidWorks API 文档
 - pywin32 项目
+- [`wzyn20051216/solidworks-automation-skill`](https://github.com/wzyn20051216/solidworks-automation-skill) 上游项目及贡献者
 - 所有贡献者
 
 ---
@@ -464,6 +464,7 @@ model.Extension.SelectByID2(
 ### ✨ Features
 
 - 🔧 **Part Modeling** - Sketching, extrusion, revolution, chamfer, fillet, patterns
+- 🔁 **Agentic CAD Workflow** - YAML contracts, copy-on-write sources, process guards, run ledgers, assembly gates, and evidence manifests
 - 🔩 **Assembly Operations** - Add components, mates, interference detection, exploded views
 - 📐 **Drawing Creation** - Standard views, section views, dimensions, BOM tables
 - 💾 **File Export** - STEP, STL, IGES, PDF, DXF/DWG, Parasolid
@@ -480,14 +481,14 @@ model.Extension.SelectByID2(
 - **OS**: Windows 10/11
 - **SolidWorks**: 2020-2025 (any version)
 - **Python**: 3.8+
-- **Dependencies**: `pywin32`, `comtypes`
+- **Dependencies**: `pywin32`, `comtypes`, `pyyaml`
 
 ### 🚀 Quick Start
 
 #### Option 1: Install with npx
 
 ```bash
-npx github:wzyn20051216/solidworks-automation-skill
+npx github:WilliamDee-Huang/solidworks-agentic-workflow
 ```
 
 This installs the skill into detected Claude/Codex/OpenClaw skill directories.
@@ -495,9 +496,9 @@ This installs the skill into detected Claude/Codex/OpenClaw skill directories.
 #### Option 2: Clone Manually
 
 ```bash
-git clone https://github.com/wzyn20051216/solidworks-automation-skill.git
-cd solidworks-automation-skill
-pip install "pywin32>=305" "comtypes>=1.2.0"
+git clone https://github.com/WilliamDee-Huang/solidworks-agentic-workflow.git
+cd solidworks-agentic-workflow
+pip install "pywin32>=305" "comtypes>=1.2.0" "pyyaml>=6.0"
 python scripts/sw_preflight.py
 ```
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SolidWorks Agentic Workflow"
+  short_description: "可恢复、可审计的 SolidWorks 智能体建模工作流"
+  default_prompt: "Use $solidworks-agentic-workflow to turn this CAD request into a validated, reproducible SolidWorks run with evidence."
