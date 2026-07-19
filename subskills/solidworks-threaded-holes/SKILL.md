@@ -22,7 +22,7 @@ SolidWorks COM 创建真实 `ThreadFeatureData` 在不同版本和语言环境�
 
 ```python
 import sys
-sys.path.insert(0, r"C:\Users\23201\.codex\skills\solidworks-automation\scripts")
+sys.path.insert(0, r"<SKILL_DIR>\scripts")
 
 from sw_connect import mm, get_com_member, create_empty_dispatch_variant
 from sw_session import SolidWorksSession

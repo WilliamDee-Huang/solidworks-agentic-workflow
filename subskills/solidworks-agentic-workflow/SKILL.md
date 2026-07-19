@@ -21,7 +21,8 @@ python subskills\solidworks-agentic-workflow\scripts\run_workflow.py `
 ```
 
 5. Before launching CAD, run the process guard. Keep at most one SolidWorks instance and never run SolidWorks and Ansys/Mechanical together.
-6. Copy source CAD into the run folder. Never overwrite the user's original file.
+6. Copy source CAD into the run folder. For modify and assembly jobs, open only
+   the mapped snapshots from `CAD_SOURCE_MAP_PATH`; never open an original for writing.
 7. Execute one case at a time with root-skill helpers in `scripts/sw_*.py`. Check every COM return value and error code.
 8. Rebuild, save native CAD, export an exchange format, then run `sw_review.run_review()`.
 9. For assemblies, prove component count, resolved state, mate features, intended degrees of freedom, and absence of obvious gaps or overlap. Read `references/assembly-acceptance.md`.
@@ -66,7 +67,8 @@ Read `references/error-recovery.md` for the failure taxonomy and `references/rem
 
 - `scripts/job_contract.py`: validate YAML, fingerprint the request, and create deterministic run folders.
 - `scripts/process_guard.py`: detect heavyweight CAD/CAE processes without terminating them.
-- `scripts/run_workflow.py`: prepare a run, snapshot sources, invoke one Python CAD script, and collect evidence.
+- `scripts/run_workflow.py`: prepare a run, map copy-on-write source snapshots,
+  inject portable adapter paths, invoke one Python CAD script, and collect evidence.
 - `scripts/collect_evidence.py`: hash and inventory required outputs.
 - `scripts/sw_interactive_probe.ps1`: prove that COM automation and SolidWorks share an interactive Windows session.
 

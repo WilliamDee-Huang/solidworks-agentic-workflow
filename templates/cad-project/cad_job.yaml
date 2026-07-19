@@ -1,0 +1,96 @@
+schema_version: 1
+
+job:
+  id: {{PROJECT_ID}}
+  title: New SolidWorks CAD agent project
+  mode: create
+  owner: null
+
+source:
+  policy: new-only
+  originals: []
+  never_overwrite_originals: true
+
+runtime:
+  interactive_session_required: true
+  max_parallel_heavy_apps: 1
+  reuse_existing_instance: true
+  close_solidworks_before_downstream_cae: true
+
+parameters:
+  - id: radius
+    value: 25.0
+    unit: mm
+    status: confirmed
+    source: template demo
+  - id: length
+    value: 50.0
+    unit: mm
+    status: confirmed
+    source: template demo
+  - id: material
+    value: null
+    unit: null
+    status: unknown
+    source: engineering decision pending
+
+geometry:
+  model_units: mm
+  hard_locks: []
+  expected:
+    solid_body_count: 1
+    component_count: null
+
+assembly:
+  required: false
+  expected_mates: []
+  intended_degrees_of_freedom: []
+
+acceptance:
+  model:
+    rebuild_errors_max: 0
+    reject_unexpected_multibody: true
+  assembly:
+    all_components_resolved: true
+    interference_check_required: false
+  previews:
+    required_views: [isometric, front, top, right]
+    reject_blank: true
+    manual_visual_review_required: true
+
+outputs:
+  required:
+    - id: native_part
+      kind: sldprt
+      path: native/{{PROJECT_ID}}.SLDPRT
+      required: true
+    - id: step
+      kind: step
+      path: exchange/{{PROJECT_ID}}.step
+      required: true
+    - id: review_report
+      kind: json
+      path: previews/{{PROJECT_ID}}_review_report.json
+      required: true
+    - id: isometric_preview
+      kind: bmp
+      path: previews/{{PROJECT_ID}}_isometric.bmp
+      required: true
+    - id: front_preview
+      kind: bmp
+      path: previews/{{PROJECT_ID}}_front.bmp
+      required: true
+    - id: top_preview
+      kind: bmp
+      path: previews/{{PROJECT_ID}}_top.bmp
+      required: true
+    - id: right_preview
+      kind: bmp
+      path: previews/{{PROJECT_ID}}_right.bmp
+      required: true
+
+recovery:
+  transient_retry_limit: 1
+  retry_same_invalid_geometry: false
+  capture_exact_error: true
+  quarantine_failed_outputs: true

@@ -5,7 +5,7 @@ import shutil
 import sys
 
 class PostInstallCommand(install):
-    """安装后自动注册到 Claude CLI / Codex"""
+    """安装后将技能复制到常见 AI 客户端目录。"""
     def run(self):
         install.run(self)
 
@@ -19,7 +19,17 @@ class PostInstallCommand(install):
         codex_skills_dir = os.path.expanduser("~/.codex/skills/solidworks-automation")
 
         # 需要复制的文件和目录
-        items_to_copy = ["scripts", "references", "mcp-server", "SKILL.md", "README.md", "requirements.txt"]
+        items_to_copy = [
+            "scripts",
+            "references",
+            "subskills",
+            "templates",
+            "docs",
+            "mcp-server",
+            "SKILL.md",
+            "README.md",
+            "requirements.txt",
+        ]
 
         for target_dir in [claude_skills_dir, codex_skills_dir]:
             try:
@@ -41,18 +51,18 @@ with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 setup(
-    name="solidworks-automation",
-    version="1.2.0",
-    author="wzyn20051216",
-    description="Python automation toolkit for SolidWorks API",
+    name="solidworks-agentic-workflow",
+    version="2.1.0",
+    author="WilliamDee-Huang and contributors",
+    description="Reusable, recoverable SolidWorks CAD agent workflow",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/wzyn20051216/solidworks-automation-skill",
+    url="https://github.com/WilliamDee-Huang/solidworks-agentic-workflow",
     license="MIT",
     packages=["solidworks_automation"],
     package_dir={"solidworks_automation": "scripts"},
     cmdclass={"install": PostInstallCommand},
-    install_requires=["pywin32>=305", "comtypes>=1.2.0"],
+    install_requires=["pywin32>=305", "comtypes>=1.2.0", "pyyaml>=6.0"],
     python_requires=">=3.8",
     classifiers=[
         "Programming Language :: Python :: 3",
